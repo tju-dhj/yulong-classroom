@@ -27,13 +27,132 @@ body.cover-active{overflow:hidden}
 #coverStart{display:none}#coverLogin{position:absolute;top:79%;left:50%;transform:translate(-50%,-50%);width:min(92%,520px);background:#fff6e7;border:2px solid #b88b4f;border-radius:14px;padding:12px 16px;text-align:center;box-shadow:0 5px 22px #40221833}#coverLogin .login-row{display:flex;justify-content:center;gap:10px;align-items:center;flex-wrap:wrap}#coverLogin input{max-width:170px;padding:8px;border:1px solid #bfa47a;border-radius:6px}#loginMessage{font-size:14px;color:#8d382d;min-height:18px;margin:4px 0 0}#coverLogin a{font-size:13px;color:#8d382d}#coverLogin button{background:var(--red);color:white;font-weight:bold}
 #classControl{max-width:1600px;margin:14px auto 0;padding:0 3%}#classControl .panel{padding:12px 16px}#classControl .bar{margin:0}#roleLabel{font-weight:bold;color:var(--red)}#nextStage{background:var(--red);color:white}#statsPanel{margin-top:12px;overflow:auto}#statsPanel table{width:100%;border-collapse:collapse;font-size:15px;min-width:800px}#statsPanel th,#statsPanel td{border-bottom:1px solid #dfcfb5;padding:9px;text-align:center;white-space:nowrap}#statsPanel th{background:#efe2c9;color:#733b2b}#statsPanel td.good{color:#37684c;font-weight:bold}#statsPanel td.warn{color:#9e4934}#statsSummary{display:flex;gap:20px;flex-wrap:wrap;margin:6px 0 12px;color:#76503c;font-weight:bold}#waiting{min-height:40vh;display:grid;place-items:center;text-align:center}#networkNotice{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:9000;background:#78382d;color:#fff;padding:10px 18px;border-radius:8px;box-shadow:0 4px 14px #0003;max-width:95%;text-align:center}body.student-mode [data-next],body.student-mode #seekreset,body.student-mode #classreset{display:none!important}.stage img{width:76%;height:76%}
 @media(max-width:650px){#coverFrame{width:100vw;height:56.25vw}#coverLogin{bottom:auto;top:calc(100% + 12px);transform:translateX(-50%);padding:10px}#coverPage{align-items:flex-start;padding-top:12vh}#classControl{padding:0 12px}.scene-nav{gap:4px}.scene-nav button{font-size:14px;padding:8px 2px}}
-#openStudent{background:#f3e4cc}#localModeNote{font-size:14px}#localBanner{font-size:14px;color:#79553a;text-align:center;padding:6px 12px;background:#f5e6c9} .meaning-box{margin-top:14px;padding:12px;background:#f5e8cf;border:1px solid #d7c3a2;border-radius:8px;line-height:1.5}.meaning-label{font-size:14px;color:var(--muted)}.meaning-box strong{display:block;color:var(--red);font-size:21px;margin:3px 0}.meaning-box p{font-size:15px;margin:6px 0}.meaning-box p:last-child{margin-bottom:0}.meaning-tag{font-size:13px;color:#8d382d;line-height:1.3;text-align:center}</style><style>#stage #shapeimg{position:absolute;left:50%;top:50%;width:auto;height:auto;max-width:none;max-height:none;object-fit:contain;transform:translate(-50%,-50%);pointer-events:auto;touch-action:none;cursor:grab;user-select:none;-webkit-user-drag:none}#stage #shapeimg.dragging{cursor:grabbing}#stage .frame-model.show{pointer-events:none}#stage .frame-hit{pointer-events:stroke!important}#stage #shapeimg{z-index:1}#stage .frame-model{z-index:2}</style></head><body class="cover-active"><div id="coverPage" role="dialog" aria-label="鱼龙共舞·点亮希望互动学件首页"><div id="coverFrame"><img src="assets/953f2beff3927aef.jpg" alt="鱼龙共舞·点亮希望互动学件，元宵灯会主题画面"><button id="coverStart" type="button" aria-label="开始学习"></button><form id="coverLogin"><div id="loginTitle" style="font-weight:bold;margin-bottom:6px">选择小组 · 开始学习</div><div class="login-row"><label id="groupLabel" for="groupSelect">组号</label><select id="groupSelect" required><option value="">请选择组号</option><option value="1">第1组</option><option value="2">第2组</option><option value="3">第3组</option><option value="4">第4组</option><option value="5">第5组</option><option value="6">第6组</option><option value="7">第7组</option><option value="8">第8组</option><option value="9">第9组</option><option value="10">第10组</option><option value="11">第11组</option><option value="12">第12组</option><option value="13">第13组</option><option value="14">第14组</option><option value="15">第15组</option><option value="16">第16组</option><option value="17">第17组</option><option value="18">第18组</option><option value="19">第19组</option><option value="20">第20组</option></select><label id="pinLabel" for="teacherPin">小组口令</label><input id="teacherPin" type="password" autocomplete="current-password" required><button id="loginButton" type="submit">开始学习</button></div><p id="loginMessage" aria-live="polite"></p><p id="localModeNote" class="note" style="margin:5px 0"></p><a id="switchRole" href="teacher.html">教师入口</a></form></div></div><header><div><strong>鱼龙共舞</strong> <small>· 点亮希望</small></div><nav><button data-page="0">壹 · 元宵民俗</button><button data-page="1">贰 · 古画寻灯</button><button data-page="2">叁 · 灯彩辨形</button><button data-page="3">肆 · 创意造灯</button><button id="full">全屏</button></nav></header><div id="localBanner" hidden></div><div id="classControl" hidden><div class="panel"><div class="bar"><span id="roleLabel"></span><span id="classStatus"></span><span class="spacer"></span><button id="nextStage" hidden>开始第一关</button><button id="statsToggle" hidden>答题情况</button><button id="resetLesson" hidden>重置课堂</button><button id="openStudent" hidden>打开学生演示窗口</button></div><div id="statsPanel" hidden><div class="bar"><div id="statsSummary"></div><span class="spacer"></span><button id="exportStats">导出答题记录</button></div><table><thead><tr><th>小组</th><th>连接状态</th><th>第二关：寻灯</th><th>未命中次数</th><th>第三关：分类</th><th>首次答对</th><th>错误次数</th><th>莲花灯</th><th>圆形灯</th><th>蟾蜍灯</th><th>象灯</th></tr></thead><tbody id="statsRows"></tbody></table><p class="note">统计按小组汇总；首次答对指该图片第一次分类即正确。教师演示不计入成绩。</p></div></div></div><div id="networkNotice" hidden role="status"></div><main><div id="waiting" hidden><div><h1>等待教师开启关卡</h1><p class="sub">已进入课堂，请听从老师安排。</p></div></div>
+#openStudent{background:#f3e4cc}#localModeNote{font-size:14px}#localBanner{font-size:14px;color:#79553a;text-align:center;padding:6px 12px;background:#f5e6c9} .meaning-box{margin-top:14px;padding:12px;background:#f5e8cf;border:1px solid #d7c3a2;border-radius:8px;line-height:1.5}.meaning-label{font-size:14px;color:var(--muted)}.meaning-box strong{display:block;color:var(--red);font-size:21px;margin:3px 0}.meaning-box p{font-size:15px;margin:6px 0}.meaning-box p:last-child{margin-bottom:0}.meaning-tag{font-size:13px;color:#8d382d;line-height:1.3;text-align:center}</style><style>#stage #shapeimg{position:absolute;left:50%;top:50%;width:auto;height:auto;max-width:none;max-height:none;object-fit:contain;transform:translate(-50%,-50%);pointer-events:auto;touch-action:none;cursor:grab;user-select:none;-webkit-user-drag:none}#stage #shapeimg.dragging{cursor:grabbing}#stage .frame-model.show{pointer-events:none}#stage .frame-hit{pointer-events:stroke!important}#stage #shapeimg{z-index:1}#stage .frame-model{z-index:2}</style><style id="design-v5-style">
+/* ===== Lesson 4 physical 10 cm design workspace ===== */
+.design-v5{display:grid;grid-template-columns:minmax(260px,29%) minmax(0,1fr);gap:16px;align-items:stretch;margin-top:12px}
+.design-picker{min-width:0;max-height:calc(82vh - 20px);overflow:auto;padding:16px}
+.design-picker>h2{font-size:22px;color:var(--red);margin-bottom:12px}
+.design-v5 .categories{display:grid;grid-template-columns:1fr;gap:8px;margin:0 0 12px}
+.design-v5 .categories button{width:100%;padding:10px 12px;font-size:17px}
+.design-v5 .thumbs{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.design-v5 .thumb{min-width:0;padding:7px;min-height:132px}
+.design-v5 .thumb img{height:86px;width:100%;object-fit:contain;mix-blend-mode:multiply}
+.design-v5 .meaning-box{margin-top:14px;padding:12px;background:#f5e8cf;border:1px solid #d7c3a2;border-radius:8px;line-height:1.5}
+.design-v5 .meaning-box strong{display:block;color:var(--red);font-size:21px;margin:3px 0}
+.design-board{min-width:0;display:flex;flex-direction:column;gap:12px;padding:16px}
+.design-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.design-topbar h2{font-size:23px;color:var(--red);margin:0}
+.design-title-wrap{min-width:180px;flex:1}
+.calibration-status{font-size:14px;color:#8b5a28;margin-top:4px}
+.calibration-status.is-ready{color:#28744d;font-weight:600}
+.calibration-status.is-warning{color:#a24a2d;font-weight:600}
+.design-v5 .orient-switch{display:flex;gap:8px;flex-wrap:wrap}
+.design-v5 .orient-switch button{min-width:112px;padding:10px 14px;font-weight:600}
+.calibration-panel{border:1px dashed #b78a4c;border-radius:10px;background:#fff8e9;padding:14px 16px}
+.calibration-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.calibration-heading strong{font-size:19px;color:var(--red)}
+.calibration-heading p{font-size:14px;color:var(--muted);margin:4px 0 10px}
+.calibration-badge{background:#f0dfbd;color:#80552e;padding:5px 10px;border-radius:20px;font-size:13px;white-space:nowrap}
+.calibration-ruler-viewport{width:100%;overflow-x:auto;overflow-y:hidden;padding:18px 4px 12px;scrollbar-width:thin}
+.calibration-line{position:relative;height:12px;border-top:4px solid #a43e32;margin:0 auto;min-width:200px;max-width:none;box-sizing:border-box}
+.calibration-line:before,.calibration-line:after{content:"";position:absolute;top:-11px;width:4px;height:20px;background:#a43e32}
+.calibration-line:before{left:0}.calibration-line:after{right:0}
+.calibration-line span{position:absolute;left:50%;top:5px;transform:translateX(-50%);font-size:13px;color:#8d382d;background:#fff8e9;padding:0 7px;white-space:nowrap}
+.calibration-range-label{display:block;font-size:14px;margin:7px 0 2px}
+#calibrationRange{display:block;width:100%;margin:7px 0 4px}
+.calibration-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.calibration-actions button{padding:8px 12px;font-size:14px}
+.design-stage{height:clamp(470px,67vh,820px);min-height:420px;position:relative;display:block;overflow:hidden;border:2px solid #d3bd96;border-radius:10px;background-color:#fffdf8;background-image:linear-gradient(rgba(196,169,123,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(196,169,123,.10) 1px,transparent 1px);background-size:28px 28px;touch-action:pan-y;isolation:isolate}
+.physical-frame{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:378px;height:236.25px;box-sizing:border-box;border:5px solid #c18e3d;border-radius:2px;background:transparent;z-index:1;pointer-events:none;box-shadow:0 0 0 1px rgba(255,255,255,.9),0 2px 9px rgba(103,71,31,.18)}
+#frameLengthLabel{position:absolute;right:0;top:-29px;background:#f4e4c4;color:#79522b;border:1px solid #d4b77e;border-radius:5px;padding:2px 8px;font-size:14px;font-weight:700;white-space:nowrap}
+#stage #shapeimg{position:absolute;left:50%;top:50%;width:auto;height:auto;max-width:none;max-height:none;object-fit:contain;transform:translate(-50%,-50%);transform-origin:center center;pointer-events:auto;touch-action:none;cursor:grab;user-select:none;-webkit-user-drag:none;z-index:2;mix-blend-mode:multiply}
+#stage #shapeimg.dragging{cursor:grabbing}
+.stage-corner-note{position:absolute;left:12px;bottom:10px;z-index:3;pointer-events:none;background:rgba(255,250,240,.9);border:1px solid #dfcfb5;border-radius:6px;padding:4px 9px;color:#80613e;font-size:13px}
+.design-controls{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.shape-scale-control{flex:1;min-width:220px}
+.shape-scale-control label{display:flex;justify-content:space-between;gap:10px;font-size:16px;font-weight:600}
+.shape-scale-control label strong{color:var(--red)}
+.shape-scale-control input{width:100%;margin:8px 0 0}
+.range-hints{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+.design-action-buttons{display:flex;gap:8px;flex-wrap:wrap}
+.design-action-buttons button{padding:10px 14px}
+.design-instruction{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+@media(max-width:900px) and (orientation:landscape){.design-v5{grid-template-columns:minmax(220px,28%) minmax(0,1fr);gap:10px}.design-picker,.design-board{padding:11px}.design-stage{height:clamp(390px,64vh,680px);min-height:360px}.design-v5 .thumb{min-height:110px}.design-v5 .thumb img{height:68px}}
+@media(max-width:760px){.design-v5{grid-template-columns:1fr}.design-picker{max-height:none}.design-v5 .categories{grid-template-columns:repeat(3,minmax(0,1fr))}.design-v5 .thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}.design-stage{height:58vh;min-height:360px}.design-board{padding:12px}}
+@media(max-width:480px){.design-v5 .thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}.design-stage{height:54vh;min-height:320px}.design-v5 .orient-switch button{min-width:0;flex:1}.calibration-actions button{font-size:13px;padding:7px 9px}}
+</style></head><body class="cover-active"><div id="coverPage" role="dialog" aria-label="鱼龙共舞·点亮希望互动学件首页"><div id="coverFrame"><img src="assets/953f2beff3927aef.jpg" alt="鱼龙共舞·点亮希望互动学件，元宵灯会主题画面"><button id="coverStart" type="button" aria-label="开始学习"></button><form id="coverLogin"><div id="loginTitle" style="font-weight:bold;margin-bottom:6px">选择小组 · 开始学习</div><div class="login-row"><label id="groupLabel" for="groupSelect">组号</label><select id="groupSelect" required><option value="">请选择组号</option><option value="1">第1组</option><option value="2">第2组</option><option value="3">第3组</option><option value="4">第4组</option><option value="5">第5组</option><option value="6">第6组</option><option value="7">第7组</option><option value="8">第8组</option><option value="9">第9组</option><option value="10">第10组</option><option value="11">第11组</option><option value="12">第12组</option><option value="13">第13组</option><option value="14">第14组</option><option value="15">第15组</option><option value="16">第16组</option><option value="17">第17组</option><option value="18">第18组</option><option value="19">第19组</option><option value="20">第20组</option></select><label id="pinLabel" for="teacherPin">小组口令</label><input id="teacherPin" type="password" autocomplete="current-password" required><button id="loginButton" type="submit">开始学习</button></div><p id="loginMessage" aria-live="polite"></p><p id="localModeNote" class="note" style="margin:5px 0"></p><a id="switchRole" href="teacher.html">教师入口</a></form></div></div><header><div><strong>鱼龙共舞</strong> <small>· 点亮希望</small></div><nav><button data-page="0">壹 · 元宵民俗</button><button data-page="1">贰 · 古画寻灯</button><button data-page="2">叁 · 灯彩辨形</button><button data-page="3">肆 · 创意造灯</button><button id="full">全屏</button></nav></header><div id="localBanner" hidden></div><div id="classControl" hidden><div class="panel"><div class="bar"><span id="roleLabel"></span><span id="classStatus"></span><span class="spacer"></span><button id="nextStage" hidden>开始第一关</button><button id="statsToggle" hidden>答题情况</button><button id="resetLesson" hidden>重置课堂</button><button id="openStudent" hidden>打开学生演示窗口</button></div><div id="statsPanel" hidden><div class="bar"><div id="statsSummary"></div><span class="spacer"></span><button id="exportStats">导出答题记录</button></div><table><thead><tr><th>小组</th><th>连接状态</th><th>第二关：寻灯</th><th>未命中次数</th><th>第三关：分类</th><th>首次答对</th><th>错误次数</th><th>莲花灯</th><th>圆形灯</th><th>蟾蜍灯</th><th>象灯</th></tr></thead><tbody id="statsRows"></tbody></table><p class="note">统计按小组汇总；首次答对指该图片第一次分类即正确。教师演示不计入成绩。</p></div></div></div><div id="networkNotice" hidden role="status"></div><main><div id="waiting" hidden><div><h1>等待教师开启关卡</h1><p class="sub">已进入课堂，请听从老师安排。</p></div></div>
 <section id="p0"><h1>壹 · 元宵民俗</h1><p class="sub">欣赏《宪宗元宵行乐图》。点击“画面一、画面二、画面三、画面四”可按从右至左的顺序精准跳转到四块画面，也可放大、缩小画面进行细致观察。</p><div class="panel"><div class="bar"><button id="start">回到画面一</button><span class="spacer"></span><div class="zoom-tools"><button id="zoomOut" type="button">缩小</button><label class="note" for="zoomRange">缩放</label><input id="zoomRange" type="range" min="50" max="220" value="100" aria-label="长卷缩放"><span id="zoomVal" class="note">100%</span><button id="zoomIn" type="button">放大</button></div></div><div class="scene-nav" id="sceneNav"><button data-scene="0">画面一</button><button data-scene="1">画面二</button><button data-scene="2">画面三</button><button data-scene="3">画面四</button></div><div class="scrollview" id="scrollview" tabindex="0" aria-label="横向浏览古画"><div id="scrollimg" role="img" aria-label="标注观察区域的宪宗元宵行乐图" style="display:flex;flex:none;align-items:stretch;gap:0;line-height:0;width:0;height:0;pointer-events:none"></div></div><div class="sliderrow"><span>卷末</span><input id="scrollrange" type="range" min="0" max="1000" value="1000" aria-label="长卷左右滑动"><span>卷首</span></div><img loading="eager" id="overview" class="overview" draggable="false" alt="长卷全览"><p class="note" style="margin:10px 0 0">可拖动长卷、滚动鼠标、使用滑条，或点击上方四个按钮快速定位；缩放后仍按红线分区精准定位。</p></div><div class="bar" style="margin-top:14px"><span class="sub">观察人物的动作、道具和场景，交流你的发现。</span><span class="spacer"></span><button data-next="1">进入古画寻灯 →</button></div></section>
 <section id="p1" hidden><h1>贰 · 古画寻灯</h1><p class="sub">仔细观察，点击画中灯彩所在的位置。</p><div class="panel"><div class="bar"><span class="count" id="seekcount">已找到 0 / 6 处</span><span class="spacer"></span><button id="seekreset">重新寻找</button></div><div class="seek"><img loading="eager" id="seekimg" alt="古画寻灯原图"><svg id="seeksvg" viewBox="0 0 990 660" preserveAspectRatio="none" aria-label="点击寻找灯彩"></svg></div><p class="feedback" id="seekmsg" aria-live="polite">点击正确位置后，白色虚线圈将出现在画面上。</p></div><div class="bar" style="margin-top:14px"><span class="spacer"></span><button data-next="2">进入灯彩辨形 →</button></div></section>
 <section id="p2" hidden><h1>叁 · 灯彩辨形</h1><p class="sub">观察四盏古画灯彩的主要造型特征，把它们拖入对应类别。</p><div class="panel"><div class="bar"><span class="count" id="classcount">分类进度 0 / 4</span><span class="spacer"></span><button id="classreset">重新挑战</button></div><div id="deck" class="deck"></div><div id="bins" class="bins"></div><p class="feedback" id="classmsg" aria-live="polite">也可以先点击图片，再点击对应类别。</p></div><div class="bar" style="margin-top:14px"><span class="sub">说一说：你是根据哪些造型特征进行分类的？</span><span class="spacer"></span><button data-next="3">进入创意造灯 →</button></div></section>
-<section id="p3" hidden><h1>肆 · 创意造灯</h1><p class="sub">先选择几何形、植物形或动物形，再选择具体造型，结合造型寓意表达自己的美好愿望。灯架采用二维平面长方形，固定为 5:8 比例，可切换竖向或横向，形成自己的设计方案。</p><div class="work"><div class="panel"><h2>① 选择造型类别</h2><div class="categories" id="categories"></div><h2>② 选择具体造型</h2><div class="thumbs" id="thumbs"></div><div class="meaning-box" aria-live="polite"><div class="meaning-label">造型寓意</div><strong id="meaningTitle"></strong><p id="meaningText"></p><p class="note">想一想：你想借这盏灯表达什么祝愿？</p></div></div><div class="panel"><h2 id="shapeTitle">造型设计台</h2><div class="stage" id="stage"><svg id="frameModel" class="frame-model" viewBox="0 0 1000 760" preserveAspectRatio="xMidYMid meet" aria-label="可调节并可拖动的二维长方形灯架示意"></svg><img loading="eager" id="shapeimg" draggable="false" alt="灯彩线稿"></div><p class="note" style="margin:10px 0 0">按住灯彩造型可自由拖动；按住灯架边框可独立拖动。造型放大至100%时自动适配设计台边缘，保持原比例。灯架比例固定为5:8，四边等宽。</p></div><div class="panel controls"><h2>③ 调整灯彩造型</h2><div class="value" id="sizeval">76%</div><input id="size" type="range" min="20" max="100" value="76" aria-label="灯彩造型大小"><div style="display:flex;justify-content:space-between" class="note"><span>缩小</span><span>放大</span></div><label><input type="checkbox" id="framecheck"> 显示长方形灯架</label><div class="frame-control-group" id="frameControls"><h2 style="font-size:17px;margin:0 0 8px">④ 调节灯架</h2><label for="frameScale">灯架大小（自动适配至设计台边缘） <span id="frameScaleVal" class="note">100%</span></label><input id="frameScale" type="range" min="100" max="360" value="100"><div class="frame-readout"><span>小</span><span>大</span></div><div class="orient-switch" style="margin-top:10px"><button type="button" id="orientV" class="active">竖着</button><button type="button" id="orientH">横着</button></div><p class="note">灯架保持 5:8 比例，可选择竖向或横向显示。放大上限会根据设计台实际大小自动计算，让灯架尽量撑满整个设计区域。按住长方形框线即可拖动位置。</p></div><img loading="eager" class="frame-photo" id="framePhoto" alt="二维长方形灯架参考"><p class="note">二维平面灯架参考</p><button id="designreset">恢复默认大小</button><p class="note" style="margin-top:14px">试一试：竖着或横着摆放灯架时，哪一种更适合你选择的灯彩造型？</p></div></div></section></main><footer>《点亮希望》 · 传统灯彩互动学件 V4 · 云端课堂版</footer><script src="config.js"></script><script>
+<section id="p3" hidden>
+<h1>肆 · 创意造灯</h1>
+<p class="sub">选择灯笼造型，将造型拖动到固定灯架上进行设计。灯架长边为实物 10 厘米，短边按原有 5:8 比例为 6.25 厘米；每台平板首次使用需用 10 厘米木棍校准。</p>
+<div class="design-v5">
+  <aside class="design-picker panel">
+    <h2>① 选择灯笼造型</h2>
+    <div class="categories" id="categories"></div>
+    <div class="thumbs" id="thumbs"></div>
+    <div class="meaning-box" aria-live="polite">
+      <div class="meaning-label">造型寓意</div>
+      <strong id="meaningTitle"></strong>
+      <p id="meaningText"></p>
+      <p class="note">选择左侧造型，再在右侧设计台中拖动、调整大小。</p>
+    </div>
+  </aside>
+  <section class="design-board panel">
+    <div class="design-topbar">
+      <div class="design-title-wrap">
+        <h2 id="shapeTitle">灯笼造型设计台</h2>
+        <div id="calibrationStatus" class="calibration-status" role="status">尚未校准：当前为估算尺寸，请先校准实物 10 厘米。</div>
+      </div>
+      <div class="orient-switch" aria-label="灯架方向">
+        <button type="button" id="orientV" class="active">竖向灯架</button>
+        <button type="button" id="orientH">横向灯架</button>
+      </div>
+    </div>
+
+    <div class="calibration-panel" id="calibrationPanel" hidden>
+      <div class="calibration-heading">
+        <div><strong>实物 10 厘米校准</strong><p>把 10 厘米木棍贴近屏幕，与下方标尺两端对齐；拖动滑块，直到完全重合。</p></div>
+        <span class="calibration-badge">每台平板校准一次</span>
+      </div>
+      <div class="calibration-ruler-viewport">
+        <div class="calibration-line" id="calibrationLine"><i></i><i></i><span>10 cm</span></div>
+      </div>
+      <label class="calibration-range-label" for="calibrationRange">调整标尺长度：<strong id="calibrationValue">378 CSS px</strong></label>
+      <input id="calibrationRange" type="range" min="200" max="800" step="1" value="378">
+      <div class="calibration-actions">
+        <button type="button" id="calibrationDefault">恢复初始估算</button>
+        <span class="spacer"></span>
+        <button type="button" id="calibrationCancel">稍后校准</button>
+        <button type="button" id="calibrationSave" class="active">保存校准</button>
+      </div>
+      <p class="note">校准时请保持浏览器缩放为 100%。校准结果保存在本机浏览器，不会上传；每台平板都需要单独校准。</p>
+    </div>
+
+    <div class="design-stage" id="stage" aria-label="灯笼设计台">
+      <div class="physical-frame" id="frame10" aria-label="固定的十厘米灯架"><span id="frameLengthLabel">10 cm</span></div>
+      <img id="shapeimg" draggable="false" alt="当前灯笼造型，可拖动">
+      <div class="stage-corner-note">固定灯架 · 造型可拖动</div>
+    </div>
+
+    <div class="design-controls">
+      <div class="shape-scale-control">
+        <label for="size">造型覆盖大小 <strong id="sizeval">100%</strong></label>
+        <input id="size" type="range" min="100" max="260" step="1" value="100">
+        <div class="range-hints"><span>刚好覆盖灯架</span><span>放大造型</span></div>
+      </div>
+      <div class="design-action-buttons">
+        <button type="button" id="calibrate10">校准实物 10 厘米</button>
+        <button type="button" id="designreset">造型居中</button>
+      </div>
+    </div>
+    <p class="design-instruction">操作方法：灯架始终固定在设计台中央，不可拖动。按住灯笼造型即可移动位置；滑动“造型覆盖大小”可放大或缩小。选择竖向或横向时，灯架长边始终保持实物 10 厘米。</p>
+  </section>
+</div>
+</section></main><footer>《点亮希望》 · 传统灯彩互动学件 V5 · 实物尺寸设计版</footer><script src="config.js"></script><script>
 const A={"scroll":"assets/scroll-overview.jpg","seek":"assets/2e932cfff1edb825.png","anc1":"assets/38e06157bb980189.jpg","anc2":"assets/57ce1a7f460f5247.jpg","anc3":"assets/c69b3c715a1da69d.jpg","anc4":"assets/4169c232a2d845e5.jpg","framePhoto":"assets/de89ce232f38981b.jpg","rabbitside":"assets/0cd9325b55a579d7.jpg","butterfly":"assets/d72b67e16303a636.jpg","fish":"assets/a95385a7eef8c865.jpg","palace":"assets/f23538003aa05652.jpg","round":"assets/ae0da81f75187531.jpg","lotus":"assets/8e050471de95644a.jpg","elephant":"assets/e13c2971cfa8ffc5.jpg","peach":"assets/359ccd36a041ffd0.jpg","star":"assets/1b27e8f5b6d13a9d.jpg","persimmon":"assets/16b2c2d0beec7714.jpg","folded":"assets/06e27036b0662b27.jpg"},$=id=>document.getElementById(id);let current=0;$('framePhoto').src=A.framePhoto;
-function go(i){if(i===0&&!img.children.length){$('overview').src=A.scroll;const widths=[2008,1798,2374,1835];widths.forEach((w,j)=>{const t=document.createElement('img');t.alt='';t.draggable=false;t.loading='eager';t.style.cssText='display:block;flex:0 0 '+(w/8015*100)+'%;width:'+(w/8015*100)+'%;height:100%;max-width:none;max-height:none;object-fit:fill;';t.src='assets/scroll-tile-'+(j+1)+'.jpg';img.appendChild(t);});}if(i===1&&!$('seekimg').getAttribute('src'))$('seekimg').src=A.seek;current=i;for(let j=0;j<4;j++)$('p'+j).hidden=j!==i;$('waiting').hidden=i!==-1;document.querySelectorAll('[data-page]').forEach(b=>{b.classList.toggle('active',+b.dataset.page===i);b.disabled=+b.dataset.page!==i});window.scrollTo(0,0);if(i===0)requestAnimationFrame(initScrollView);if(i===3)requestAnimationFrame(syncFrameCanvas)}
+function go(i){if(i===0&&!img.children.length){$('overview').src=A.scroll;const widths=[2008,1798,2374,1835];widths.forEach((w,j)=>{const t=document.createElement('img');t.alt='';t.draggable=false;t.loading='eager';t.style.cssText='display:block;flex:0 0 '+(w/8015*100)+'%;width:'+(w/8015*100)+'%;height:100%;max-width:none;max-height:none;object-fit:fill;';t.src='assets/scroll-tile-'+(j+1)+'.jpg';img.appendChild(t);});}if(i===1&&!$('seekimg').getAttribute('src'))$('seekimg').src=A.seek;current=i;for(let j=0;j<4;j++)$('p'+j).hidden=j!==i;$('waiting').hidden=i!==-1;document.querySelectorAll('[data-page]').forEach(b=>{b.classList.toggle('active',+b.dataset.page===i);b.disabled=+b.dataset.page!==i});window.scrollTo(0,0);if(i===0)requestAnimationFrame(initScrollView);if(i===3)requestAnimationFrame(()=>{syncFrameCanvas();maybeShowCalibration();});}
 document.querySelectorAll('[data-page],[data-next]').forEach(b=>{b.onclick=()=>{if(role==='teacher'&&b.hasAttribute('data-next'))advanceStage()}});$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){$('full').textContent='请按 F11 全屏'}};
 const v=$('scrollview'),r=$('scrollrange'),img=$('scrollimg'),zoomRange=$('zoomRange');
 const sceneBounds=[0,2008/8015,3806/8015,6180/8015,1];const sceneCenters=[(sceneBounds[3]+sceneBounds[4])/2,(sceneBounds[2]+sceneBounds[3])/2,(sceneBounds[1]+sceneBounds[2])/2,(sceneBounds[0]+sceneBounds[1])/2];
@@ -56,136 +175,96 @@ const spots=[[40,266,42,84],[259,342,104,290],[40,517,42,142],[614,235,46,74],[7
 const cards=[{id:'anc1',cat:'植物形',name:'莲花灯'},{id:'anc2',cat:'几何形',name:'圆形灯'},{id:'anc3',cat:'动物形',name:'蟾蜍灯'},{id:'anc4',cat:'动物形',name:'象灯'}];const cats=['动物形','植物形','几何形'];let order=[...cards],placed=new Set(),selected=null;function shuffle(){for(let i=order.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}}function renderClass(){ $('classcount').textContent=`分类进度 ${placed.size} / 4`;$('deck').innerHTML=order.map(c=>placed.has(c.id)?'<div class="tile empty">已归类</div>':`<div class="tile ${selected===c.id?'selected':''}" data-id="${c.id}" role="button" tabindex="0" aria-label="灯彩图片"><img loading="eager" draggable="false" src="${A[c.id]}" alt="待分类灯彩"></div>`).join('');$('bins').innerHTML=cats.map(c=>`<div class="bin" data-cat="${c}" role="button" tabindex="0"><h2>${c}</h2><div class="bincontent">${cards.filter(x=>x.cat===c&&placed.has(x.id)).map(x=>`<img loading="eager" src="${A[x.id]}" alt="${x.name}">`).join('')}</div></div>`).join('');document.querySelectorAll('.tile[data-id]').forEach(t=>{function select(){selected=t.dataset.id;document.querySelectorAll('.tile').forEach(q=>q.classList.toggle('selected',q===t))}t.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select()}};t.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();select();let x=e.clientX,y=e.clientY,g=null;t.setPointerCapture(e.pointerId);const move=ev=>{if(!g&&Math.hypot(ev.clientX-x,ev.clientY-y)>7){g=t.cloneNode(true);Object.assign(g.style,{position:'fixed',width:'110px',height:'110px',pointerEvents:'none',zIndex:1000,opacity:.9});document.body.append(g)}if(g){g.style.left=ev.clientX-55+'px';g.style.top=ev.clientY-55+'px';const bin=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('.bin');document.querySelectorAll('.bin').forEach(b=>b.classList.toggle('over',b===bin))}};const finish=(ev,cancel)=>{t.onpointermove=t.onpointerup=t.onpointercancel=null;document.querySelectorAll('.bin').forEach(b=>b.classList.remove('over'));if(g){g.remove();if(!cancel){const b=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('.bin');if(b)assign(t.dataset.id,b.dataset.cat)}}};t.onpointermove=move;t.onpointerup=ev=>finish(ev,false);t.onpointercancel=ev=>finish(ev,true)}});document.querySelectorAll('.bin').forEach(b=>{b.onclick=()=>assign(selected,b.dataset.cat);b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();assign(selected,b.dataset.cat)}}})}function assign(id,cat){if(!id||placed.has(id))return;if(role==='student'){submitAnswer('class',id,cat);return}const c=cards.find(x=>x.id===id);if(c.cat!==cat){$('classmsg').textContent='再观察灯彩的主要外形，试一试其他类别。';return}placed.add(id);selected=null;renderClass();$('classmsg').textContent=placed.size===4?'全部分类正确！说说你的分类依据。':`分类正确！${c.name}属于${cat}。`}$('classreset').onclick=()=>{placed.clear();selected=null;shuffle();renderClass();$('classmsg').textContent='也可以先点击图片，再点击对应类别。'};shuffle();renderClass();
 const shapes={'几何形':[['palace','宫灯'],['round','圆灯笼'],['star','星星灯'],['folded','折叠灯笼']],'植物形':[['lotus','莲花灯'],['peach','桃子灯'],['persimmon','柿子灯']],'动物形':[['rabbitside','兔子灯'],['butterfly','蝴蝶灯'],['fish','鱼灯'],['elephant','象灯']]};
 let cat='几何形',shape=shapes[cat][1];
-const shapeMeanings={"palace": ["吉祥安泰", "端庄对称的造型，寄托生活安宁、吉祥的愿望。"], "round": ["团团圆圆", "圆形象征圆满，寄托家庭团聚、幸福美满的愿望。"], "star": ["希望与梦想", "星星闪耀，寓意点亮希望、追逐梦想。"], "folded": ["喜庆美满", "富有节奏的折叠造型，传递节日的喜悦与祝福。"], "lotus": ["和和美美", "莲花的“莲”与“连”谐音，可寄托好运连连、清雅美好的愿望。"], "peach": ["健康长寿", "桃子在传统吉祥文化中常象征健康与长寿。"], "persimmon": ["事事如意", "“柿”与“事”谐音，寄托事事顺心、万事如意的愿望。"], "rabbitside": ["平安吉祥", "兔子活泼可爱，可表达平安快乐、生机勃勃的愿望。"], "butterfly": ["幸福美好", "蝴蝶轻盈灵动，可表达幸福、美好与成长的愿望。"], "fish": ["年年有余", "“鱼”与“余”谐音，寄托生活富足、年年有余的愿望。"], "elephant": ["吉祥如意", "“象”与“祥”音近，常寄托吉祥、平安的愿望。"]};
+const shapeMeanings={"palace":["吉祥安泰","端庄对称的造型，寄托生活安宁、吉祥的愿望。"],"round":["团团圆圆","圆形象征圆满，寄托家庭团聚、幸福美满的愿望。"],"star":["希望与梦想","星星闪耀，寓意点亮希望、追逐梦想。"],"folded":["喜庆美满","富有节奏的折叠造型，传递节日的喜悦与祝福。"],"lotus":["和和美美","莲花的“莲”与“连”谐音，可寄托好运连连、清雅美好的愿望。"],"peach":["健康长寿","桃子在传统吉祥文化中常象征健康与长寿。"],"persimmon":["事事如意","“柿”与“事”谐音，寄托事事顺心、万事如意的愿望。"],"rabbitside":["平安吉祥","兔子活泼可爱，可表达平安快乐、生机勃勃的愿望。"],"butterfly":["幸福美好","蝴蝶轻盈灵动，可表达幸福、美好与成长的愿望。"],"fish":["年年有余","“鱼”与“余”谐音，寄托生活富足、年年有余的愿望。"],"elephant":["吉祥如意","“象”与“祥”音近，常寄托吉祥、平安的愿望。"]};
 const categories=$('categories'),thumbs=$('thumbs');
-function renderShapes(){
-  categories.innerHTML=Object.keys(shapes).map(c=>`<button class="${cat===c?'active':''}" data-cat="${c}">${c}</button>`).join('');
-  categories.querySelectorAll('button').forEach(b=>b.onclick=()=>{cat=b.dataset.cat;shape=shapes[cat][0];$('size').value=76;shapeOffsetX=shapeOffsetY=0;renderShapes();});
-  thumbs.innerHTML=shapes[cat].map(([id,n])=>`<button class="thumb ${id===shape[0]?'active':''}" data-id="${id}"><img loading="eager" src="${A[id]}" alt=""><span>${n}</span><small class="meaning-tag">${shapeMeanings[id][0]}</small></button>`).join('');
-  thumbs.querySelectorAll('button').forEach(b=>b.onclick=()=>{shape=shapes[cat].find(x=>x[0]===b.dataset.id);$('size').value=76;shapeOffsetX=shapeOffsetY=0;renderShapes();});
-  $('shapeimg').src=A[shape[0]];
-  $('shapeTitle').textContent=shape[1]+' · 造型设计台';
-  $('meaningTitle').textContent=shapeMeanings[shape[0]][0];
-  $('meaningText').textContent=shapeMeanings[shape[0]][1];
-  updateSize();
-}
-let shapeOffsetX=0,shapeOffsetY=0,shapeDrag=null;
+let shapeOffsetX=0,shapeOffsetY=0,shapeDrag=null,frameOrientation='vertical';
 const shapeImage=$('shapeimg'),shapeStage=$('stage');
+const CAL_KEY='yulong-classroom-10cm-calibration-v5';
+const NOMINAL_10CM_PX=378;
+let calibrated10cmPx=NOMINAL_10CM_PX,calibrationSaved=false,calibrationPrompted=false;
+function readCalibration(){
+ try{const d=JSON.parse(localStorage.getItem(CAL_KEY)||'null');if(d&&Number.isFinite(d.px)&&d.px>=200&&d.px<=800&&Math.abs(Number(d.dpr)-window.devicePixelRatio)<0.05){calibrated10cmPx=d.px;calibrationSaved=true;}}catch(e){}
+}
+function updateCalibrationStatus(){
+ const el=$('calibrationStatus');
+ if(calibrationSaved){el.textContent=`本设备已校准：灯架长边 10.0 cm（${Math.round(calibrated10cmPx)} CSS px）`;el.classList.add('is-ready');el.classList.remove('is-warning');}
+ else{el.textContent='尚未校准：当前为估算尺寸，不能保证实物 10 厘米，请先校准。';el.classList.remove('is-ready');el.classList.add('is-warning');}
+}
+function setCalibrationPreview(){
+ const n=+$('calibrationRange').value;
+ $('calibrationValue').textContent=`${n} CSS px`;
+ $('calibrationLine').style.width=n+'px';
+}
+function openCalibration(){
+ $('calibrationPanel').hidden=false;
+ $('calibrationRange').value=Math.round(calibrated10cmPx);
+ setCalibrationPreview();
+}
+function maybeShowCalibration(){
+ if(!calibrationSaved&&!calibrationPrompted){calibrationPrompted=true;openCalibration();}
+}
+function saveCalibration(){
+ calibrated10cmPx=+$('calibrationRange').value;
+ try{localStorage.setItem(CAL_KEY,JSON.stringify({px:calibrated10cmPx,dpr:window.devicePixelRatio,updatedAt:new Date().toISOString()}));calibrationSaved=true;}catch(e){calibrationSaved=false;}
+ $('calibrationPanel').hidden=true;updateCalibrationStatus();renderPhysicalFrame();layoutShape();
+}
+function renderPhysicalFrame(){
+ const f=$('frame10');if(!f)return;
+ const long=calibrated10cmPx,short=long*5/8;
+ const w=frameOrientation==='vertical'?short:long;
+ const h=frameOrientation==='vertical'?long:short;
+ f.style.width=w+'px';f.style.height=h+'px';
+ $('frameLengthLabel').textContent='长边 10 cm';
+ f.setAttribute('aria-label',`固定灯架，长边实物10厘米，短边${(short/calibrated10cmPx*10).toFixed(2)}厘米`);
+ const stageW=shapeStage.clientWidth,stageH=shapeStage.clientHeight;
+ if(stageW&&stageH&&(w>stageW-24||h>stageH-24)){
+  $('calibrationStatus').textContent='设计区域不足以完整显示 10 厘米灯架，请使用横屏或退出浏览器放大模式。';
+  $('calibrationStatus').classList.add('is-warning');
+ }else updateCalibrationStatus();
+}
 function layoutShape(){
  const sw=shapeStage.clientWidth,sh=shapeStage.clientHeight,iw=shapeImage.naturalWidth,ih=shapeImage.naturalHeight;
  if(!sw||!sh||!iw||!ih)return;
- const fit=Math.min((sw-8)/iw,(sh-8)/ih)*(+$('size').value/100);
- const w=iw*fit,h=ih*fit;
- const mx=Math.max(0,(sw-w)/2-4),my=Math.max(0,(sh-h)/2-4);
- shapeOffsetX=Math.max(-mx,Math.min(mx,shapeOffsetX));shapeOffsetY=Math.max(-my,Math.min(my,shapeOffsetY));
+ const long=calibrated10cmPx,short=long*5/8;
+ const fw=frameOrientation==='vertical'?short:long,fh=frameOrientation==='vertical'?long:short;
+ const cover=Math.max(fw/iw,fh/ih);
+ const factor=(+$('size').value||100)/100;
+ const w=iw*cover*factor,h=ih*cover*factor;
+ const maxX=Math.max(0,sw/2+w/2-36),maxY=Math.max(0,sh/2+h/2-36);
+ shapeOffsetX=Math.max(-maxX,Math.min(maxX,shapeOffsetX));shapeOffsetY=Math.max(-maxY,Math.min(maxY,shapeOffsetY));
  Object.assign(shapeImage.style,{width:w+'px',height:h+'px',left:(sw/2+shapeOffsetX)+'px',top:(sh/2+shapeOffsetY)+'px'});
 }
+function updateSize(){
+ const n=+$('size').value;$('sizeval').textContent=n+'%';layoutShape();
+}
+function renderShapes(){
+ categories.innerHTML=Object.keys(shapes).map(c=>`<button type="button" class="${cat===c?'active':''}" data-cat="${c}">${c}</button>`).join('');
+ categories.querySelectorAll('button').forEach(b=>b.onclick=()=>{cat=b.dataset.cat;shape=shapes[cat][0];$('size').value=100;shapeOffsetX=shapeOffsetY=0;renderShapes();});
+ thumbs.innerHTML=shapes[cat].map(([id,n])=>`<button type="button" class="thumb ${id===shape[0]?'active':''}" data-id="${id}"><img loading="eager" src="${A[id]}" alt=""><span>${n}</span><small class="meaning-tag">${shapeMeanings[id][0]}</small></button>`).join('');
+ thumbs.querySelectorAll('button').forEach(b=>b.onclick=()=>{shape=shapes[cat].find(x=>x[0]===b.dataset.id);$('size').value=100;shapeOffsetX=shapeOffsetY=0;renderShapes();});
+ shapeImage.src=A[shape[0]];$('shapeTitle').textContent=shape[1]+' · 10 厘米灯架设计';
+ $('meaningTitle').textContent=shapeMeanings[shape[0]][0];$('meaningText').textContent=shapeMeanings[shape[0]][1];updateSize();
+}
 shapeImage.addEventListener('load',layoutShape);
-shapeImage.addEventListener('pointerdown',e=>{if(e.button!==0||shapeDrag)return;shapeDrag={id:e.pointerId,x:e.clientX,y:e.clientY,ox:shapeOffsetX,oy:shapeOffsetY};shapeImage.setPointerCapture(e.pointerId);shapeImage.classList.add('dragging');e.preventDefault();});
+shapeImage.addEventListener('pointerdown',e=>{if((e.pointerType==='mouse'&&e.button!==0)||shapeDrag)return;shapeDrag={id:e.pointerId,x:e.clientX,y:e.clientY,ox:shapeOffsetX,oy:shapeOffsetY};shapeImage.setPointerCapture(e.pointerId);shapeImage.classList.add('dragging');e.preventDefault();});
 shapeImage.addEventListener('pointermove',e=>{if(!shapeDrag||e.pointerId!==shapeDrag.id)return;shapeOffsetX=shapeDrag.ox+e.clientX-shapeDrag.x;shapeOffsetY=shapeDrag.oy+e.clientY-shapeDrag.y;layoutShape();});
 function finishShapeDrag(e){if(shapeDrag&&e.pointerId===shapeDrag.id){shapeDrag=null;shapeImage.classList.remove('dragging');}}
-for(const event of ['pointerup','pointercancel','lostpointercapture'])shapeImage.addEventListener(event,finishShapeDrag);
-let frameOrientation='vertical';
-let frameOffsetX=0, frameOffsetY=0, frameDrag=null;
-let frameCanvasWidth=1000, frameCanvasHeight=760, frameFitMax=360;
-function syncFrameCanvas(){
-  layoutShape();
-  const stage=$('stage');
-  const svg=$('frameModel');
-  const rect=stage.getBoundingClientRect();
-  if(!rect.width||!rect.height)return;const ratio=Math.max(0.35,rect.width/Math.max(1,rect.height));
-  frameCanvasHeight=760;
-  frameCanvasWidth=frameCanvasHeight*ratio;
-  svg.setAttribute('viewBox',`0 0 ${frameCanvasWidth} ${frameCanvasHeight}`);
-  drawFrameModel();
-}
-function getFrameFitMax(){
-  const vertical=frameOrientation==='vertical';
-  const baseW=vertical?125:200;
-  const baseH=vertical?200:125;
-  const margin=24;
-  const maxByWidth=(frameCanvasWidth-margin*2)/baseW;
-  const maxByHeight=(frameCanvasHeight-margin*2)/baseH;
-  return Math.max(1,Math.floor(Math.min(maxByWidth,maxByHeight)*100));
-}
-function updateSize(){
-  const n=+$('size').value;
-  $('sizeval').textContent=n+'%';
-  layoutShape();
-  $('frameControls').classList.toggle('show',$('framecheck').checked);
-  drawFrameModel();
-}
-function drawFrameModel(){
-  const svg=$('frameModel');
-  const show=$('framecheck').checked;
-  svg.classList.toggle('show',show);
-  if(!show)return;
-  frameFitMax=getFrameFitMax();
-  const slider=$('frameScale');
-  slider.max=String(frameFitMax);
-  if(+slider.value>frameFitMax)slider.value=String(frameFitMax);
-  const scale=+$('frameScale').value/100;
-  $('frameScaleVal').textContent=Math.round(scale*100)+'%';
-  const shortSide=125*scale, longSide=200*scale;
-  const vertical=frameOrientation==='vertical';
-  const w=vertical?shortSide:longSide;
-  const h=vertical?longSide:shortSide;
-  const cx=frameCanvasWidth/2, cy=frameCanvasHeight/2;
-  const x1=cx-w/2, y1=cy-h/2;
-  frameOffsetX=Math.max(-Math.max(0,(frameCanvasWidth-w)/2-12),Math.min(Math.max(0,(frameCanvasWidth-w)/2-12),frameOffsetX));frameOffsetY=Math.max(-Math.max(0,(frameCanvasHeight-h)/2-12),Math.min(Math.max(0,(frameCanvasHeight-h)/2-12),frameOffsetY));const tx=frameOffsetX, ty=frameOffsetY;
-  svg.innerHTML=`<defs><linearGradient id="bambooGrad" x1="0" x2="1"><stop offset="0" stop-color="#c7963e"/><stop offset="0.5" stop-color="#e4c170"/><stop offset="1" stop-color="#c7963e"/></linearGradient></defs><g id="frameGroup" transform="translate(${tx} ${ty})"><g fill="none" stroke="url(#bambooGrad)" stroke-width="12" stroke-linecap="square" stroke-linejoin="miter"><rect x="${x1}" y="${y1}" width="${w}" height="${h}" rx="0" ry="0"/></g><g fill="none" stroke="#f2d89b" stroke-width="2"><rect x="${x1}" y="${y1}" width="${w}" height="${h}"/></g><g fill="none" stroke="#b7892e" stroke-width="1.6" opacity="0.5"><line x1="${x1+w*0.48}" y1="${y1}" x2="${x1+w*0.52}" y2="${y1}"/><line x1="${x1+w*0.48}" y1="${y1+h}" x2="${x1+w*0.52}" y2="${y1+h}"/><line x1="${x1}" y1="${y1+h*0.48}" x2="${x1}" y2="${y1+h*0.52}"/><line x1="${x1+w}" y1="${y1+h*0.48}" x2="${x1+w}" y2="${y1+h*0.52}"/></g><rect class="frame-hit" x="${x1}" y="${y1}" width="${w}" height="${h}" fill="none" stroke="transparent" stroke-width="24" style="pointer-events:stroke;cursor:grab"/></g>`;
-  $('orientV').classList.toggle('active',vertical);
-  $('orientH').classList.toggle('active',!vertical);
-}
-function svgPoint(evt){
-  const svg=$('frameModel'),pt=svg.createSVGPoint();
-  pt.x=evt.clientX;pt.y=evt.clientY;
-  return pt.matrixTransform(svg.getScreenCTM().inverse());
-}
-$('frameModel').addEventListener('pointerdown',e=>{
-  if(!$('framecheck').checked || !e.target.classList.contains('frame-hit'))return;
-  const p=svgPoint(e);
-  frameDrag={x:p.x,y:p.y,ox:frameOffsetX,oy:frameOffsetY};
-  $('frameModel').setPointerCapture(e.pointerId);
-  $('frameModel').style.cursor='grabbing';
-  e.preventDefault();
-});
-$('frameModel').addEventListener('pointermove',e=>{
-  if(!frameDrag)return;
-  const p=svgPoint(e);
-  const scale=+$('frameScale').value/100,vertical=frameOrientation==='vertical';
-  const w=(vertical?125:200)*scale,h=(vertical?200:125)*scale;
-  const cx=frameCanvasWidth/2,cy=frameCanvasHeight/2,x1=cx-w/2,y1=cy-h/2;
-  const minX=12-x1,maxX=frameCanvasWidth-12-(x1+w);
-  const minY=12-y1,maxY=frameCanvasHeight-12-(y1+h);
-  const nx=frameDrag.ox+p.x-frameDrag.x,ny=frameDrag.oy+p.y-frameDrag.y;
-  frameOffsetX=minX<=maxX?Math.max(minX,Math.min(maxX,nx)):0;
-  frameOffsetY=minY<=maxY?Math.max(minY,Math.min(maxY,ny)):0;
-  drawFrameModel();
-});
-function endFrameDrag(){frameDrag=null;$('frameModel').style.cursor='grab';}
-$('frameModel').addEventListener('pointerup',endFrameDrag);
-$('frameModel').addEventListener('pointercancel',endFrameDrag);
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])shapeImage.addEventListener(ev,finishShapeDrag);
 $('size').oninput=updateSize;
-$('framecheck').onchange=updateSize;
-$('frameScale').oninput=drawFrameModel;
-$('orientV').onclick=()=>{frameOrientation='vertical';frameOffsetX=frameOffsetY=0;drawFrameModel();};
-$('orientH').onclick=()=>{frameOrientation='horizontal';frameOffsetX=frameOffsetY=0;drawFrameModel();};
-$('designreset').onclick=()=>{
-  $('size').value=76;
-  shapeOffsetX=shapeOffsetY=0;
-  $('frameScale').value=100;
-  $('framecheck').checked=true;
-  frameOrientation='vertical';
-  frameOffsetX=frameOffsetY=0;
-  updateSize();
-};
-if(window.ResizeObserver){
-  const ro=new ResizeObserver(()=>syncFrameCanvas());
-  ro.observe($('stage'));
-}
+$('orientV').onclick=()=>{frameOrientation='vertical';shapeOffsetX=shapeOffsetY=0;renderPhysicalFrame();layoutShape();$('orientV').classList.add('active');$('orientH').classList.remove('active');};
+$('orientH').onclick=()=>{frameOrientation='horizontal';shapeOffsetX=shapeOffsetY=0;renderPhysicalFrame();layoutShape();$('orientH').classList.add('active');$('orientV').classList.remove('active');};
+$('calibrate10').onclick=openCalibration;
+$('calibrationRange').oninput=setCalibrationPreview;
+$('calibrationSave').onclick=saveCalibration;
+$('calibrationCancel').onclick=()=>{$('calibrationPanel').hidden=true;updateCalibrationStatus();};
+$('calibrationDefault').onclick=()=>{$('calibrationRange').value=NOMINAL_10CM_PX;setCalibrationPreview();};
+$('designreset').onclick=()=>{$('size').value=100;shapeOffsetX=shapeOffsetY=0;frameOrientation='vertical';$('orientV').classList.add('active');$('orientH').classList.remove('active');renderPhysicalFrame();updateSize();};
+readCalibration();updateCalibrationStatus();setCalibrationPreview();renderShapes();renderPhysicalFrame();
+function syncFrameCanvas(){renderPhysicalFrame();layoutShape();}
+if(window.ResizeObserver){const ro=new ResizeObserver(()=>syncFrameCanvas());ro.observe(shapeStage);}
 window.addEventListener('resize',syncFrameCanvas);
-syncFrameCanvas();
+window.addEventListener('orientationchange',()=>setTimeout(syncFrameCanvas,250));
+
 const role='student';
 const names=['元宵民俗','古画寻灯','灯彩辨形','创意造灯'];let lesson=null,online=false,answerBusy=false,controlBusy=false,polling=false;
 document.body.classList.toggle('student-mode',role==='student');

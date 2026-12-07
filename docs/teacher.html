@@ -80,7 +80,163 @@ body.cover-active{overflow:hidden}
 @media(max-width:900px) and (orientation:landscape){.design-v5{grid-template-columns:minmax(220px,28%) minmax(0,1fr);gap:10px}.design-picker,.design-board{padding:11px}.design-stage{height:clamp(390px,64vh,680px);min-height:360px}.design-v5 .thumb{min-height:110px}.design-v5 .thumb img{height:68px}}
 @media(max-width:760px){.design-v5{grid-template-columns:1fr}.design-picker{max-height:none}.design-v5 .categories{grid-template-columns:repeat(3,minmax(0,1fr))}.design-v5 .thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}.design-stage{height:58vh;min-height:360px}.design-board{padding:12px}}
 @media(max-width:480px){.design-v5 .thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}.design-stage{height:54vh;min-height:320px}.design-v5 .orient-switch button{min-width:0;flex:1}.calibration-actions button{font-size:13px;padding:7px 9px}}
-</style></head><body class="cover-active"><div id="coverPage" role="dialog" aria-label="鱼龙共舞·点亮希望互动学件首页"><div id="coverFrame"><img src="assets/953f2beff3927aef.jpg" alt="鱼龙共舞·点亮希望互动学件，元宵灯会主题画面"><button id="coverStart" type="button" aria-label="开始学习"></button><form id="coverLogin"><div id="loginTitle" style="font-weight:bold;margin-bottom:6px">选择小组 · 开始学习</div><div class="login-row"><label id="groupLabel" for="groupSelect">组号</label><select id="groupSelect" required><option value="">请选择</option></select><label id="pinLabel" for="teacherPin" hidden>教师口令</label><input id="teacherPin" type="password" autocomplete="current-password" hidden><button id="loginButton" type="submit">开始学习</button></div><p id="loginMessage" aria-live="polite"></p><p id="localModeNote" class="note" style="margin:5px 0"></p><a id="switchRole" href="teacher.html">教师入口</a></form></div></div><header><div><strong>鱼龙共舞</strong> <small>· 点亮希望</small></div><nav><button data-page="0">壹 · 元宵民俗</button><button data-page="1">贰 · 古画寻灯</button><button data-page="2">叁 · 灯彩辨形</button><button data-page="3">肆 · 创意造灯</button><button id="full">全屏</button></nav></header><div id="localBanner" hidden></div><div id="classControl" hidden><div class="panel"><div class="bar"><span id="roleLabel"></span><span id="classStatus"></span><span class="spacer"></span><button id="nextStage" hidden>开始第一关</button><button id="statsToggle" hidden>答题情况</button><button id="resetLesson" hidden>重置课堂</button><button id="openStudent" hidden>打开学生演示窗口</button></div><div id="statsPanel" hidden><div class="bar"><div id="statsSummary"></div><span class="spacer"></span><button id="exportStats">导出答题记录</button></div><table><thead><tr><th>小组</th><th>连接状态</th><th>第二关：寻灯</th><th>未命中次数</th><th>第三关：分类</th><th>首次答对</th><th>错误次数</th><th>莲花灯</th><th>圆形灯</th><th>蟾蜍灯</th><th>象灯</th></tr></thead><tbody id="statsRows"></tbody></table><p class="note">统计按小组汇总；首次答对指该图片第一次分类即正确。教师演示不计入成绩。</p></div></div></div><div id="networkNotice" hidden role="status"></div><main><div id="waiting" hidden><div><h1>等待教师开启关卡</h1><p class="sub">已进入课堂，请听从老师安排。</p></div></div>
+</style>
+<style id="design-horizontal-5x4">
+/* ===== Horizontal design workspace: 2000 x 1600 (5:4), picker 20%, board 80% ===== */
+.design-v5{
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) minmax(0,4fr) !important;
+  gap:14px !important;
+  align-items:start !important;
+  width:100%;
+  margin-top:12px;
+}
+
+/* Left: lantern-shape picker */
+.design-picker{
+  min-width:0 !important;
+  width:100%;
+  max-height:calc(100vh - 150px) !important;
+  overflow:auto !important;
+  position:sticky;
+  top:12px;
+  padding:12px !important;
+}
+.design-picker>h2{
+  font-size:clamp(15px,1.15vw,22px) !important;
+  margin-bottom:10px;
+}
+.design-v5 .categories{
+  display:grid !important;
+  grid-template-columns:1fr !important;
+  gap:7px !important;
+  margin:0 0 10px !important;
+}
+.design-v5 .categories button{
+  width:100%;
+  padding:8px 7px !important;
+  font-size:clamp(13px,0.95vw,18px) !important;
+}
+.design-v5 .thumbs{
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  gap:7px !important;
+}
+.design-v5 .thumb{
+  min-width:0;
+  min-height:clamp(92px,8vw,140px) !important;
+  padding:6px !important;
+}
+.design-v5 .thumb img{
+  width:100%;
+  height:clamp(54px,5.2vw,90px) !important;
+  object-fit:contain;
+}
+.design-v5 .meaning-box{
+  margin-top:10px;
+  padding:9px;
+}
+
+/* Right: wide 5:4 work canvas */
+.design-board{
+  min-width:0 !important;
+  width:100%;
+  max-width:2000px;
+  padding:12px !important;
+  gap:10px !important;
+}
+.design-topbar{
+  gap:8px;
+}
+.design-topbar h2{
+  font-size:clamp(17px,1.35vw,25px);
+}
+.design-title-wrap{
+  min-width:0;
+}
+.design-v5 .orient-switch{
+  flex:0 0 auto;
+}
+.design-v5 .orient-switch button{
+  min-width:0;
+  padding:8px 12px;
+  font-size:clamp(13px,0.95vw,17px);
+}
+
+/* The design canvas itself uses the requested 2000:1600 = 5:4 ratio.
+   Height is derived from its available width, not from viewport-height limits. */
+.design-stage{
+  display:block;
+  width:100%;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  aspect-ratio:5 / 4 !important;
+  flex:none;
+  box-sizing:border-box;
+  overflow:hidden;
+  position:relative;
+}
+
+/* Keep the physical 10 cm frame centered and preserve its calibrated CSS-pixel size. */
+.physical-frame{
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+}
+#stage #shapeimg{
+  max-width:none !important;
+  max-height:none !important;
+}
+
+/* Controls remain below the canvas, without squeezing the 5:4 work area. */
+.design-controls{
+  align-items:center;
+  gap:10px;
+}
+.shape-scale-control{
+  min-width:160px;
+}
+.design-instruction{
+  font-size:clamp(12px,0.85vw,15px);
+}
+
+/* Keep the requested horizontal 20:80 layout on tablets too. */
+@media(max-width:760px){
+  .design-v5{
+    grid-template-columns:minmax(0,1fr) minmax(0,4fr) !important;
+    gap:7px !important;
+  }
+  .design-picker{
+    position:sticky;
+    top:6px;
+    max-height:calc(100vh - 100px) !important;
+    padding:7px !important;
+  }
+  .design-board{
+    padding:7px !important;
+    gap:7px !important;
+  }
+  .design-v5 .categories{
+    grid-template-columns:1fr !important;
+  }
+  .design-v5 .thumbs{
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:4px !important;
+  }
+  .design-v5 .thumb{
+    min-height:78px !important;
+    padding:3px !important;
+  }
+  .design-v5 .thumb img{
+    height:46px !important;
+  }
+  .design-v5 .orient-switch button{
+    padding:6px 7px;
+  }
+}
+</style>
+</head><body class="cover-active"><div id="coverPage" role="dialog" aria-label="鱼龙共舞·点亮希望互动学件首页"><div id="coverFrame"><img src="assets/953f2beff3927aef.jpg" alt="鱼龙共舞·点亮希望互动学件，元宵灯会主题画面"><button id="coverStart" type="button" aria-label="开始学习"></button><form id="coverLogin"><div id="loginTitle" style="font-weight:bold;margin-bottom:6px">选择小组 · 开始学习</div><div class="login-row"><label id="groupLabel" for="groupSelect">组号</label><select id="groupSelect" required><option value="">请选择</option></select><label id="pinLabel" for="teacherPin" hidden>教师口令</label><input id="teacherPin" type="password" autocomplete="current-password" hidden><button id="loginButton" type="submit">开始学习</button></div><p id="loginMessage" aria-live="polite"></p><p id="localModeNote" class="note" style="margin:5px 0"></p><a id="switchRole" href="teacher.html">教师入口</a></form></div></div><header><div><strong>鱼龙共舞</strong> <small>· 点亮希望</small></div><nav><button data-page="0">壹 · 元宵民俗</button><button data-page="1">贰 · 古画寻灯</button><button data-page="2">叁 · 灯彩辨形</button><button data-page="3">肆 · 创意造灯</button><button id="full">全屏</button></nav></header><div id="localBanner" hidden></div><div id="classControl" hidden><div class="panel"><div class="bar"><span id="roleLabel"></span><span id="classStatus"></span><span class="spacer"></span><button id="nextStage" hidden>开始第一关</button><button id="statsToggle" hidden>答题情况</button><button id="resetLesson" hidden>重置课堂</button><button id="openStudent" hidden>打开学生演示窗口</button></div><div id="statsPanel" hidden><div class="bar"><div id="statsSummary"></div><span class="spacer"></span><button id="exportStats">导出答题记录</button></div><table><thead><tr><th>小组</th><th>连接状态</th><th>第二关：寻灯</th><th>未命中次数</th><th>第三关：分类</th><th>首次答对</th><th>错误次数</th><th>莲花灯</th><th>圆形灯</th><th>蟾蜍灯</th><th>象灯</th></tr></thead><tbody id="statsRows"></tbody></table><p class="note">统计按小组汇总；首次答对指该图片第一次分类即正确。教师演示不计入成绩。</p></div></div></div><div id="networkNotice" hidden role="status"></div><main><div id="waiting" hidden><div><h1>等待教师开启关卡</h1><p class="sub">已进入课堂，请听从老师安排。</p></div></div>
 <section id="p0"><h1>壹 · 元宵民俗</h1><p class="sub">欣赏《宪宗元宵行乐图》。点击“画面一、画面二、画面三、画面四”可按从右至左的顺序精准跳转到四块画面，也可放大、缩小画面进行细致观察。</p><div class="panel"><div class="bar"><button id="start">回到画面一</button><span class="spacer"></span><div class="zoom-tools"><button id="zoomOut" type="button">缩小</button><label class="note" for="zoomRange">缩放</label><input id="zoomRange" type="range" min="50" max="220" value="100" aria-label="长卷缩放"><span id="zoomVal" class="note">100%</span><button id="zoomIn" type="button">放大</button></div></div><div class="scene-nav" id="sceneNav"><button data-scene="0">画面一</button><button data-scene="1">画面二</button><button data-scene="2">画面三</button><button data-scene="3">画面四</button></div><div class="scrollview" id="scrollview" tabindex="0" aria-label="横向浏览古画"><div id="scrollimg" role="img" aria-label="标注观察区域的宪宗元宵行乐图" style="display:flex;flex:none;align-items:stretch;gap:0;line-height:0;width:0;height:0;pointer-events:none"></div></div><div class="sliderrow"><span>卷末</span><input id="scrollrange" type="range" min="0" max="1000" value="1000" aria-label="长卷左右滑动"><span>卷首</span></div><img loading="eager" id="overview" class="overview" draggable="false" alt="长卷全览"><p class="note" style="margin:10px 0 0">可拖动长卷、滚动鼠标、使用滑条，或点击上方四个按钮快速定位；缩放后仍按红线分区精准定位。</p></div><div class="bar" style="margin-top:14px"><span class="sub">观察人物的动作、道具和场景，交流你的发现。</span><span class="spacer"></span><button data-next="1">进入古画寻灯 →</button></div></section>
 <section id="p1" hidden><h1>贰 · 古画寻灯</h1><p class="sub">仔细观察，点击画中灯彩所在的位置。</p><div class="panel"><div class="bar"><span class="count" id="seekcount">已找到 0 / 6 处</span><span class="spacer"></span><button id="seekreset">重新寻找</button></div><div class="seek"><img loading="eager" id="seekimg" alt="古画寻灯原图"><svg id="seeksvg" viewBox="0 0 990 660" preserveAspectRatio="none" aria-label="点击寻找灯彩"></svg></div><p class="feedback" id="seekmsg" aria-live="polite">点击正确位置后，白色虚线圈将出现在画面上。</p></div><div class="bar" style="margin-top:14px"><span class="spacer"></span><button data-next="2">进入灯彩辨形 →</button></div></section>
 <section id="p2" hidden><h1>叁 · 灯彩辨形</h1><p class="sub">观察四盏古画灯彩的主要造型特征，把它们拖入对应类别。</p><div class="panel"><div class="bar"><span class="count" id="classcount">分类进度 0 / 4</span><span class="spacer"></span><button id="classreset">重新挑战</button></div><div id="deck" class="deck"></div><div id="bins" class="bins"></div><p class="feedback" id="classmsg" aria-live="polite">也可以先点击图片，再点击对应类别。</p></div><div class="bar" style="margin-top:14px"><span class="sub">说一说：你是根据哪些造型特征进行分类的？</span><span class="spacer"></span><button data-next="3">进入创意造灯 →</button></div></section>
